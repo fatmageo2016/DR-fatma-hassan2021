@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="د. فاطمة حسن — خبيرة تعليم اللغة العربية والقراءات. تعليم أكاديمي متميز يجمع بين الأصالة والابتكار.">
+  <meta name="keywords" content="فاطمة حسن, تعليم اللغة العربية, القراءات, التجويد, النحو, اللغة العربية">
+  <title>د. فاطمة حسن | خبيرة اللغة العربية والقراءات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.classList.add('light');
+      const savedLang = localStorage.getItem('selectedLang') || 'ar';
+      document.documentElement.lang = savedLang;
+      document.documentElement.dir = (savedLang === 'ar') ? 'rtl' : 'ltr';
+    })();
+  </script>
+  <script src="translations.js"></script>
+</head>
+
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar" id="navbar">
+  <div class="logo">فاطمة حسن</div>
+  <div class="nav-right">
+    <div class="nav-links" id="navLinks">
+      <a href="#about" data-i18n="nav_about">عنّي</a>
+      <a href="#skills" data-i18n="nav_skills">المهارات</a>
+      <a href="#courses" data-i18n="nav_courses">الدورات</a>
+      <a href="#research" data-i18n="nav_research">الأبحاث</a>
+      <a href="#supervision" data-i18n="nav_supervision">الإشراف</a>
+      <a href="#experience" data-i18n="nav_experience">الخبرات</a>
+      <a href="#testimonials" data-i18n="nav_testimonials">الآراء</a>
+      <a href="#services" data-i18n="nav_services">الخدمات</a>
+      <a href="#contact" data-i18n="nav_contact">تواصل</a>
+    </div>
+    <div class="lang-switcher">
+      <select id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </div>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleMode()" aria-label="تبديل الوضع">☀️</button>
+  </div>
+  <button class="hamburger" onclick="openMobileNav()" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== Mobile Nav ===== -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="إغلاق">✕</button>
+  <a href="#about" data-i18n="nav_about">عنّي</a>
+  <a href="#skills" data-i18n="nav_skills">المهارات</a>
+  <a href="#courses" data-i18n="nav_courses">الدورات</a>
+  <a href="#research" data-i18n="nav_research">الأبحاث</a>
+  <a href="#supervision" data-i18n="nav_supervision">الإشراف</a>
+  <a href="#experience" data-i18n="nav_experience">الخبرات</a>
+  <a href="#testimonials" data-i18n="nav_testimonials">الآراء</a>
+  <a href="#services" data-i18n="nav_services">الخدمات</a>
+  <a href="#contact" data-i18n="nav_contact">تواصل</a>
+</div>
+
+<!-- ===== Hero ===== -->
+<header class="hero" id="hero">
+  <div class="float-shape"></div>
+  <div class="float-shape"></div>
+  <div class="float-shape"></div>
+  <div class="hero-content">
+    <span class="hero-badge" data-i18n="hero_badge">✦ مرحبًا بكم في عالم اللغة العربية</span>
+    <h1 data-i18n="hero_title">د. فاطمة حسن</h1>
+    <p class="subtitle" data-i18n="hero_subtitle">خبيرة تعليم اللغة العربية والقراءات</p>
+    <p class="intro" data-i18n="hero_intro">أقدّم رؤية تعليمية فريدة تجمع بين عراقة العلوم العربية وأحدث أساليب التعليم، لتمكين المتعلمين من إتقان اللغة العربية بثقة واحتراف.</p>
+    <div class="hero-cta">
+      <a href="#courses" class="btn btn-primary" data-i18n="hero_btn_projects">استعرض الدورات</a>
+      <a href="#contact" class="btn btn-outline" data-i18n="hero_btn_contact">تواصل معي</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number" data-target="22" data-suffix="+" id="stat_exp">0</span>
+        <span class="stat-label" data-i18n="stat_experience">سنوات خبرة</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" data-target="5000" data-suffix="+" id="stat_students">0</span>
+        <span class="stat-label" data-i18n="stat_students">طالب وطالبة</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" data-target="20" data-suffix="+" id="stat_programs">0</span>
+        <span class="stat-label" data-i18n="stat_programs">برنامج تدريبي</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" data-target="10" data-suffix="+" id="stat_research">0</span>
+        <span class="stat-label" data-i18n="stat_research">بحث منشور</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== About ===== -->
+<section id="about">
+  <div class="section-header">
+    <h2 data-i18n="about_title">الهوية الأكاديمية</h2>
+    <p data-i18n="about_subtitle">رحلة علمية ممتدة في خدمة اللغة العربية</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-photo">
+      <img src="profile.png" alt="د. فاطمة حسن" id="profileImg">
+    </div>
+    <div class="about-text">
+      <h3 data-i18n="about_h3">شغف بالعلم ورسالة في التعليم</h3>
+      <p data-i18n="about_p1">أستاذة دكتورة متخصصة في علوم اللغة العربية والقراءات القرآنية، بخبرة تمتد منذ عام 2004م وحتى الآن — نسأل الله القبول — في التعليم الأكاديمي والبحث العلمي. أومن بأن اللغة العربية ليست مجرد مادة تُدرَّس، بل هي هوية ثقافية وحضارية يجب صونها وتطوير أساليب تعليمها.</p>
+      <p data-i18n="about_p2">أسعى دائمًا إلى تقديم نموذج تعليمي متقدم يجمع بين العمق العلمي والتقنيات التربوية الحديثة، مما يمكّن الطلاب من تحقيق فهم حقيقي وإتقان عملي للغة العربية بجميع فروعها.</p>
+      <div class="about-highlights">
+        <span class="highlight-item" data-i18n="about_highlight_1">🎓 أستاذة دكتورة في اللغة العربية</span>
+        <span class="highlight-item" data-i18n="about_highlight_2">📜 دبلوم مهني تكنولوجيا التعليم</span>
+        <span class="highlight-item" data-i18n="about_highlight_3">📚 باحثة أكاديمية</span>
+        <span class="highlight-item" data-i18n="about_highlight_4">🏆 خبرة منذ 2004م</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<div class="section-alt-wrapper">
+  <section id="skills">
+    <div class="section-header">
+      <h2 data-i18n="skills_title">المهارات والتخصصات</h2>
+      <p data-i18n="skills_subtitle">خبرات متنوعة في علوم اللغة والتعليم</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="icon">📖</div>
+        <h3 data-i18n="skill_cat_1">علوم اللغة العربية</h3>
+        <div class="skill-tags">
+          <span class="skill-tag" data-i18n="skill_tag_1_1">النحو والصرف</span>
+          <span class="skill-tag" data-i18n="skill_tag_1_2">البلاغة</span>
+          <span class="skill-tag" data-i18n="skill_tag_1_3">العروض</span>
+          <span class="skill-tag" data-i18n="skill_tag_1_4">فقه اللغة</span>
+          <span class="skill-tag" data-i18n="skill_tag_1_5">الأدب العربي</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="icon">🕌</div>
+        <h3 data-i18n="skill_cat_2">القراءات والتجويد</h3>
+        <div class="skill-tags">
+          <span class="skill-tag" data-i18n="skill_tag_2_1">القراءات العشر</span>
+          <span class="skill-tag" data-i18n="skill_tag_2_2">أحكام التجويد</span>
+          <span class="skill-tag" data-i18n="skill_tag_2_3">الرسم العثماني</span>
+          <span class="skill-tag" data-i18n="skill_tag_2_4">علم الوقف والابتداء</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="icon">💡</div>
+        <h3 data-i18n="skill_cat_3">التعليم والتدريب</h3>
+        <div class="skill-tags">
+          <span class="skill-tag" data-i18n="skill_tag_3_1">التصميم التعليمي</span>
+          <span class="skill-tag" data-i18n="skill_tag_3_2">التعليم الإلكتروني</span>
+          <span class="skill-tag" data-i18n="skill_tag_3_3">إعداد المناهج</span>
+          <span class="skill-tag" data-i18n="skill_tag_3_4">تدريب المعلمين</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="icon">🔬</div>
+        <h3 data-i18n="skill_cat_4">البحث العلمي</h3>
+        <div class="skill-tags">
+          <span class="skill-tag" data-i18n="skill_tag_4_1">المنهجية البحثية</span>
+          <span class="skill-tag" data-i18n="skill_tag_4_2">تحكيم الأبحاث</span>
+          <span class="skill-tag" data-i18n="skill_tag_4_3">الإشراف الأكاديمي</span>
+          <span class="skill-tag" data-i18n="skill_tag_4_4">النشر العلمي</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Courses ===== -->
+<section id="courses">
+  <div class="section-header">
+    <h2 data-i18n="courses_title">الدورات الاحترافية</h2>
+    <p data-i18n="courses_subtitle">دورات متخصصة بإشراف أكاديمي — سجّل الآن وابدأ رحلتك</p>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-badge" data-i18n="course_1_badge">مميّز</div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #1b3a5c, #2a5a8a);">📖</div>
+      <div class="course-info">
+        <h3 data-i18n="course_1_title">القراءات القرآنية</h3>
+        <p data-i18n="course_1_desc">دورة شاملة في القراءات العشر الصغرى والكبرى، مع دراسة الأسانيد والطرق وتطبيق عملي مكثف على يد متخصصين.</p>
+        <div class="course-meta">
+          <span class="course-duration" data-i18n="course_1_duration">📅 12 أسبوعًا</span>
+          <span class="course-level" data-i18n="course_1_level">📊 متقدم</span>
+        </div>
+        <a href="#contact" class="btn btn-primary course-btn" data-i18n="btn_register">سجّل الآن</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-badge hot" data-i18n="course_2_badge">الأكثر طلبًا</div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #1a4a3a, #2d6b52);">🕌</div>
+      <div class="course-info">
+        <h3 data-i18n="course_2_title">تحفيظ القرآن الكريم</h3>
+        <p data-i18n="course_2_desc">برنامج متكامل لحفظ القرآن الكريم بإتقان، يعتمد على منهجية علمية مدروسة مع متابعة فردية وتقييم دوري لضمان الحفظ المتين.</p>
+        <div class="course-meta">
+          <span class="course-duration" data-i18n="course_2_duration">📅 مستمر</span>
+          <span class="course-level" data-i18n="course_2_level">📊 جميع المستويات</span>
+        </div>
+        <a href="#contact" class="btn btn-primary course-btn" data-i18n="btn_register">سجّل الآن</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-thumb" style="background: linear-gradient(135deg, #3a1a5c, #5a2d8a);">🎙️</div>
+      <div class="course-info">
+        <h3 data-i18n="course_3_title">التجويد النظري</h3>
+        <p data-i18n="course_3_desc">إتقان أحكام التجويد من المخارج والصفات إلى الوقف والابتداء، بمنهج تأصيلي يجمع بين الجانب النظري والتطبيق الصوتي.</p>
+        <div class="course-meta">
+          <span class="course-duration" data-i18n="course_3_duration">📅 8 أسابيع</span>
+          <span class="course-level" data-i18n="course_3_level">📊 مبتدئ — متوسط</span>
+        </div>
+        <a href="#contact" class="btn btn-primary course-btn" data-i18n="btn_register">سجّل الآن</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-thumb" style="background: linear-gradient(135deg, #5c3a1a, #8a5a2d);">✍️</div>
+      <div class="course-info">
+        <h3 data-i18n="course_4_title">اللغة العربية للناطقين بها</h3>
+        <p data-i18n="course_4_desc">تعزيز المهارات اللغوية في النحو والصرف والبلاغة والكتابة الإبداعية، مع تدريبات عملية لرفع مستوى الأداء اللغوي.</p>
+        <div class="course-meta">
+          <span class="course-duration" data-i18n="course_4_duration">📅 10 أسابيع</span>
+          <span class="course-level" data-i18n="course_4_level">📊 متوسط — متقدم</span>
+        </div>
+        <a href="#contact" class="btn btn-primary course-btn" data-i18n="btn_register">سجّل الآن</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-badge new" data-i18n="course_5_badge">جديد</div>
+      <div class="course-thumb" style="background: linear-gradient(135deg, #1a3a5c, #2d4a6a);">🌍</div>
+      <div class="course-info">
+        <h3 data-i18n="course_5_title">اللغة العربية لغير الناطقين بها</h3>
+        <p data-i18n="course_5_desc">برنامج تعليمي متدرج يأخذ المتعلم من الصفر إلى الطلاقة، مع تركيز على المحادثة والاستماع والقراءة والكتابة بأسلوب تفاعلي ممتع.</p>
+        <div class="course-meta">
+          <span class="course-duration" data-i18n="course_5_duration">📅 16 أسبوعًا</span>
+          <span class="course-level" data-i18n="course_5_level">📊 مبتدئ</span>
+        </div>
+        <a href="#contact" class="btn btn-primary course-btn" data-i18n="btn_register">سجّل الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Research & Publications ===== -->
+<div class="section-alt-wrapper">
+  <section id="research">
+    <div class="section-header">
+      <h2 data-i18n="research_title">الأبحاث والمؤلفات</h2>
+      <p data-i18n="research_subtitle">نتاج علمي متميز في علوم اللغة والقراءات</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-thumb">📚</div>
+        <div class="course-info">
+          <h3 data-i18n="res_1_title">تحقيق التراث اللغوي</h3>
+          <p data-i18n="res_1_desc">دراسة وتحقيق المخطوطات اللغوية النادرة لبعث التراث العربي الأصيل.</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-thumb">📖</div>
+        <div class="course-info">
+          <h3 data-i18n="res_2_title">دراسات في علوم القراءات</h3>
+          <p data-i18n="res_2_desc">أبحاث متقدمة في أصول القراءات وتوجيهها اللغوي والنحوي.</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-thumb">🌍</div>
+        <div class="course-info">
+          <h3 data-i18n="res_4_title">مناهج تعليم العربية</h3>
+          <p data-i18n="res_4_desc">تطوير استراتيجيات تعليمية حديثة للغة العربية للناطقين بغيرها.</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-thumb">🎙️</div>
+        <div class="course-info">
+          <h3 data-i18n="res_5_title">البلاغة النبوية</h3>
+          <p data-i18n="res_5_desc">دراسات بلاغية في الهدي النبوي الشريف تكشف عن أسرار البيان.</p>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-thumb">💡</div>
+        <div class="course-info">
+          <h3 data-i18n="res_6_title">التقنيات التعليمية</h3>
+          <p data-i18n="res_6_desc">دمج التكنولوجيا في تعليم العلوم الشرعية واللغوية بفعالية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Supervision ===== -->
+<section id="supervision">
+  <div class="section-header">
+    <h2 data-i18n="supervision_title">الإشراف الأكاديمي</h2>
+    <p data-i18n="supervision_subtitle">دعم الباحثين في رحلتهم نحو التميز العلمي</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3 data-i18n="sup_1_title">إشراف دكتوراه</h3>
+      <p data-i18n="sup_1_desc">الإشراف العلمي المباشر على رسائل الدكتوراه في تخصصات اللغة.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📜</div>
+      <h3 data-i18n="sup_2_title">مناقشة ماجستير</h3>
+      <p data-i18n="sup_2_desc">عضوية لجان مناقشة رسائل الماجستير في مختلف الجامعات.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <h3 data-i18n="sup_3_title">تحكيم أبحاث</h3>
+      <p data-i18n="sup_3_desc">تحكيم الأبحاث العلمية للمجلات المحكمة والمؤتمرات الدولية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Experience ===== -->
+<div class="section-alt-wrapper">
+  <section id="experience">
+    <div class="section-header">
+      <h2 data-i18n="exp_title">المسيرة المهنية</h2>
+      <p data-i18n="exp_subtitle">محطات بارزة في رحلة التعليم والبحث</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="timeline-date" data-i18n="exp_1_date">2020 — الحاضر</span>
+          <h3 data-i18n="exp_1_role">أستاذ مشارك في اللغة العربية</h3>
+          <p class="company" data-i18n="exp_1_company">كلية الآداب — جامعة رائدة</p>
+          <ul>
+            <li data-i18n="exp_1_li1">تدريس مقررات النحو والصرف والبلاغة لطلاب الدراسات العليا</li>
+            <li data-i18n="exp_1_li2">الإشراف على أكثر من 12 رسالة ماجستير ودكتوراه</li>
+            <li data-i18n="exp_1_li3">تطوير مناهج تعليمية مبتكرة تعتمد على التقنيات الحديثة</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="timeline-date" data-i18n="exp_2_date">2015 — 2020</span>
+          <h3 data-i18n="exp_2_role">أستاذ مساعد — قسم اللغة العربية</h3>
+          <p class="company" data-i18n="exp_2_company">كلية التربية — جامعة متميزة</p>
+          <ul>
+            <li data-i18n="exp_2_li1">تأسيس برنامج القراءات والتجويد الأكاديمي</li>
+            <li data-i18n="exp_2_li2">نشر 8 أبحاث علمية في مجلات محكّمة دوليًا</li>
+            <li data-i18n="exp_2_li3">تدريب أكثر من 200 معلم على أساليب تدريس العربية الحديثة</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="timeline-date" data-i18n="exp_3_date">2011 — 2015</span>
+          <h3 data-i18n="exp_3_role">محاضرة أكاديمية</h3>
+          <p class="company" data-i18n="exp_3_company">قسم اللغة العربية — كلية الآداب</p>
+          <ul>
+            <li data-i18n="exp_3_li1">تدريس مقررات اللغة العربية لطلاب البكالوريوس</li>
+            <li data-i18n="exp_3_li2">المشاركة في تطوير خطة القسم الاستراتيجية</li>
+            <li data-i18n="exp_3_li3">تنظيم ورش عمل متخصصة في فنون الكتابة العربية</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="timeline-date" data-i18n="exp_4_date">2004 — 2011</span>
+          <h3 data-i18n="exp_4_role">معيدة ومدرس مساعد</h3>
+          <p class="company" data-i18n="exp_4_company">كلية التربية — جامعة مصرية</p>
+          <ul>
+            <li data-i18n="exp_4_li1">بدء المسيرة الأكاديمية والتدريس الجامعي</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Certificates & Awards ===== -->
+<section id="certificates">
+  <div class="section-header">
+    <h2 data-i18n="cert_title">الشهادات والتقديرات</h2>
+    <p data-i18n="cert_subtitle">تتويج لمسيرة العطاء والتميز العلمي</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏆</div>
+      <p data-i18n="cert_1">شهادة تقدير من جامعة رائدة للتميز في البحث العلمي</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🥇</div>
+      <p data-i18n="cert_2">جائزة أفضل أستاذ جامعي لعام 2022</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <p data-i18n="cert_3">درع التميز في تطوير المناهج الرقمية</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Student Testimonials ===== -->
+<div class="section-alt-wrapper">
+  <section id="testimonials">
+    <div class="section-header">
+      <h2 data-i18n="test_title">آراء الطلاب والزملاء</h2>
+      <p data-i18n="test_subtitle">كلمات نعتز بها من شركاء النجاح</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-info">
+          <p class="test-text" data-i18n="test_1_desc">"أفضل أستاذة تعلمت على يدها النحو، أسلوبها يجمع بين التبسيط والعمق العلمي."</p>
+          <h4 data-i18n="test_1_author">— أحمد علي، طالب دراسات عليا</h4>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-info">
+          <p class="test-text" data-i18n="test_2_desc">"دورة القراءات كانت نقلة نوعية في فهمي لعلوم القرآن، جزاكم الله خيراً."</p>
+          <h4 data-i18n="test_2_author">— سارة محمود، طالبة قراءات</h4>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-info">
+          <p class="test-text" data-i18n="test_3_desc">"دقة في المنهجية ورؤية ثاقبة في الإشراف الأكاديمي، فخور بالعمل معكم."</p>
+          <h4 data-i18n="test_3_author">— د. محمد خالد، زميل أكاديمي</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Services ===== -->
+<section id="services">
+  <div class="section-header">
+    <h2 data-i18n="services_title">الخدمات الاحترافية</h2>
+    <p data-i18n="services_subtitle">حلول تعليمية متكاملة تلبي احتياجاتكم</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3 data-i18n="service_1_title">تعليم اللغة العربية</h3>
+      <p data-i18n="service_1_desc">برامج تعليمية متقدمة في النحو والصرف والبلاغة، مصممة لجميع المستويات من المبتدئ حتى المتقدم.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📜</div>
+      <h3 data-i18n="service_2_title">القراءات والتجويد</h3>
+      <p data-i18n="service_2_desc">تعلّم أحكام التجويد والقراءات القرآنية على أيدي متخصصين، مع تقييم فردي وشهادات معتمدة.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <h3 data-i18n="service_3_title">الإشراف الأكاديمي</h3>
+      <p data-i18n="service_3_desc">إرشاد ومتابعة الباحثين في رسائل الماجستير والدكتوراه، من صياغة الخطة البحثية حتى المناقشة.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💼</div>
+      <h3 data-i18n="service_4_title">الاستشارات التعليمية</h3>
+      <p data-i18n="service_4_desc">استشارات متخصصة في تطوير المناهج التعليمية وتصميم البرامج التدريبية للمؤسسات الأكاديمية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Career Objective ===== -->
+<div class="section-alt-wrapper">
+  <section id="objective">
+    <div class="section-header">
+      <h2 data-i18n="vision_title">الرؤية المستقبلية</h2>
+      <p data-i18n="vision_subtitle">نحو مستقبل مشرق للغة العربية</p>
+    </div>
+    <div class="objective-box">
+      <div class="quote-icon">❝</div>
+      <p data-i18n="vision_text">أطمح إلى بناء منظومة تعليمية عربية رقمية متكاملة تجعل من تعلّم اللغة العربية وعلومها تجربة ممتعة وميسّرة لكل متعلم حول العالم. رؤيتي هي أن تصبح اللغة العربية في متناول الجميع، وأن يتحول التعليم من مجرد تلقين إلى رحلة اكتشاف وإبداع.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Favorite Wisdom ===== -->
+<section id="wisdom">
+  <div class="section-header">
+    <h2 data-i18n="wisdom_title">الحكمة المفضلة</h2>
+    <p data-i18n="wisdom_subtitle">نور من الهدي النبوي الشريف</p>
+  </div>
+  <div class="wisdom-box">
+    <blockquote class="hadith-text">
+      <span data-i18n="hadith_intro">قال رسول الله ﷺ:</span><br>
+      <strong data-i18n="hadith_text">«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</strong>
+    </blockquote>
+    <cite class="hadith-source" data-i18n="hadith_source">صحيح البخاري</cite>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact">
+  <div class="section-header">
+    <h2 data-i18n="contact_title">تواصل معي</h2>
+    <p data-i18n="contact_subtitle">أنا هنا لمساعدتك — لا تتردد في التواصل</p>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3 data-i18n="contact_h3">لنبدأ رحلتك التعليمية</h3>
+      <p data-i18n="contact_p">سواء كنت طالبًا يسعى لإتقان اللغة العربية، أو باحثًا يحتاج إلى إرشاد أكاديمي، أو مؤسسة تبحث عن حلول تعليمية — يسعدني تقديم المساعدة.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="ResearchGate" title="ResearchGate">R<sup>G</sup></a>
+        <a href="#" class="social-link" aria-label="Google Scholar" title="Google Scholar">G</a>
+        <a href="#" class="social-link" aria-label="YouTube" title="YouTube">▶</a>
+        <a href="#" class="social-link" aria-label="Facebook" title="Facebook">f</a>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-group">
+        <label for="name" data-i18n="form_label_name">الاسم الكامل</label>
+        <input type="text" id="name" name="name" placeholder="أدخل اسمك" data-i18n="form_placeholder_name" required>
+      </div>
+      <div class="form-group">
+        <label for="email" data-i18n="form_label_email">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" data-i18n="form_placeholder_email" required>
+      </div>
+      <div class="form-group">
+        <label for="subject" data-i18n="form_label_subject">الموضوع</label>
+        <input type="text" id="subject" name="subject" placeholder="موضوع الرسالة" data-i18n="form_placeholder_subject">
+      </div>
+      <div class="form-group">
+        <label for="course" data-i18n="form_label_course">اختر الدورة المطلوبة</label>
+        <select id="course" name="course">
+          <option value="" disabled selected data-i18n="form_option_default">اختر دورة من القائمة</option>
+          <option value="qiraat" data-i18n="form_option_qiraat">القراءات القرآنية</option>
+          <option value="tahfiz" data-i18n="form_option_tahfiz">تحفيظ القرآن الكريم</option>
+          <option value="tajwid" data-i18n="form_option_tajwid">التجويد النظري</option>
+          <option value="arabic-speakers" data-i18n="form_option_arabic_speakers">اللغة العربية للناطقين بها</option>
+          <option value="arabic-non-speakers" data-i18n="form_option_arabic_non_speakers">اللغة العربية لغير الناطقين بها</option>
+          <option value="other" data-i18n="form_option_other">أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message" data-i18n="form_label_message">الرسالة</label>
+        <textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." data-i18n="form_placeholder_message" required></textarea>
+      </div>
+      <button type="submit" class="form-submit" data-i18n="form_btn_submit">إرسال الرسالة</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-spiritual">
+    <p class="footer-verse" data-i18n="footer_verse">وأختم سيرتي الذاتية بالتبرؤ من حولي وقوتي، وأُقِرُّ أن هذا الفضل كله من الله.</p>
+    <p class="footer-quran" data-i18n="footer_quran_intro">وكما قال الله – عز وجل – حكايةً عن النبي شعيب – عليه السلام –:</p>
+    <p class="footer-ayah" data-i18n="footer_ayah">﴿ وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ ﴾</p>
+    <p class="footer-ayah-ref" data-i18n="footer_ayah_ref">هود: ٨٨</p>
+    <p class="footer-closing" data-i18n="footer_closing">وآخر دعوانا أن الحمد لله رب العالمين</p>
+  </div>
+  <div class="footer-divider"></div>
+  <a href="#hero" class="footer-top-link" data-i18n="footer_top">↑ العودة للأعلى</a>
+  <p data-i18n="footer_copy">© 2026 د. فاطمة حسن — جميع الحقوق محفوظة</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
